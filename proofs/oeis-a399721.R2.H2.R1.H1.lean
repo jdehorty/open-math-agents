@@ -4179,6 +4179,10 @@ lemma survives {n : ℕ} (hh : StaysHigh n) (t : ℕ) : StaysHigh (step^[t] n) :
   intro i; rw [←Function.iterate_add_apply]; exact hh _
 
 -- A single contiguous strict-descent certificate supplies all three cutoffs.
+-- Each batch covers 256 lanes of 320 consecutive starts, or 81,920 starts.
+-- The 98 batches cover [20,001, 8,048,160]. Each lane advances only after
+-- a strict drop, so a least start whose orbit stays above 20,000 must lie
+-- beyond this interval. The weaker bound of 8,000,000 suffices below.
 def batch (j : ℕ) := Wide.test 256 (20001+81920*j) 320 3250
 set_option maxRecDepth 80000 in
 set_option maxHeartbeats 0 in
